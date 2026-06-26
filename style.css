@@ -1,0 +1,919 @@
+/*==============================
+BAPI PAN STALL
+Premium Animated Website
+==============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#08140b;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:
+    radial-gradient(circle at 20% 20%,rgba(0,255,100,.15),transparent 30%),
+    radial-gradient(circle at 80% 80%,rgba(255,215,0,.10),transparent 30%),
+    radial-gradient(circle at 50% 50%,rgba(0,120,50,.15),transparent 45%);
+    animation:bgMove 15s linear infinite alternate;
+    z-index:-3;
+}
+
+@keyframes bgMove{
+
+0%{
+transform:scale(1) rotate(0deg);
+}
+
+100%{
+transform:scale(1.2) rotate(4deg);
+}
+
+}
+
+/* Loader */
+
+#loader{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:#061008;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+transition:1s;
+}
+
+.loader-circle{
+width:90px;
+height:90px;
+border:7px solid rgba(255,255,255,.2);
+border-top:7px solid gold;
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin-bottom:20px;
+}
+
+@keyframes spin{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+#loader h1{
+font-size:42px;
+color:#ffd54f;
+letter-spacing:3px;
+}
+
+#loader p{
+margin-top:10px;
+color:#90ee90;
+}
+
+/* Navigation */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 8%;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(15px);
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo h2{
+font-size:30px;
+font-weight:700;
+color:white;
+}
+
+.logo span{
+color:#ffd54f;
+}
+
+.nav-links{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:.4s;
+position:relative;
+}
+
+.nav-links a:hover{
+color:#ffd54f;
+}
+
+.nav-links a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0;
+height:2px;
+background:#ffd54f;
+transition:.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.menu-btn{
+display:none;
+flex-direction:column;
+gap:6px;
+cursor:pointer;
+}
+
+.menu-btn span{
+width:28px;
+height:3px;
+background:white;
+border-radius:20px;
+}
+
+/* Hero */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:120px 8%;
+gap:60px;
+}
+
+.hero-left{
+flex:1;
+animation:slideLeft 1.3s;
+}
+
+.hero-left h3{
+color:#90ee90;
+font-size:24px;
+margin-bottom:15px;
+}
+
+.hero-left h1{
+font-size:72px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero-left span{
+color:#ffd54f;
+}
+
+.hero-left p{
+font-size:18px;
+line-height:1.8;
+max-width:650px;
+color:#ddd;
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+}
+
+.btn{
+padding:15px 35px;
+background:linear-gradient(45deg,#1b5e20,#ffd54f);
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-weight:600;
+transition:.4s;
+box-shadow:0 0 20px rgba(255,215,0,.35);
+}
+
+.btn:hover{
+transform:translateY(-6px) scale(1.05);
+box-shadow:0 0 35px gold;
+}
+
+.btn2{
+background:transparent;
+border:2px solid gold;
+}
+
+.hero-right{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.pan-circle{
+width:420px;
+height:420px;
+border-radius:50%;
+position:relative;
+background:radial-gradient(circle,#1b5e20,#051d0b);
+animation:float 4s ease-in-out infinite;
+box-shadow:0 0 60px rgba(0,255,100,.25);
+}
+
+.circle1,
+.circle2,
+.circle3,
+.circle4,
+.circle5,
+.circle6{
+position:absolute;
+border-radius:50%;
+border:2px solid rgba(255,215,0,.4);
+animation:rotate 12s linear infinite;
+}
+
+.circle1{
+width:100%;
+height:100%;
+}
+
+.circle2{
+width:85%;
+height:85%;
+top:7.5%;
+left:7.5%;
+}
+
+.circle3{
+width:70%;
+height:70%;
+top:15%;
+left:15%;
+}
+
+.circle4{
+width:55%;
+height:55%;
+top:22.5%;
+left:22.5%;
+}
+
+.circle5{
+width:40%;
+height:40%;
+top:30%;
+left:30%;
+}
+
+.circle6{
+width:25%;
+height:25%;
+top:37.5%;
+left:37.5%;
+}
+
+@keyframes rotate{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+@keyframes float{
+
+50%{
+transform:translateY(-18px);
+}
+
+}
+
+@keyframes slideLeft{
+
+from{
+opacity:0;
+transform:translateX(-70px);
+}
+
+to{
+opacity:1;
+transform:translateX(0);
+}
+
+}
+/*==============================
+BACKGROUND ANIMATIONS
+==============================*/
+
+.bg-animation{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-2;
+}
+
+/* Floating Leaves */
+
+.leaf{
+    position:absolute;
+    width:35px;
+    height:35px;
+    background:linear-gradient(135deg,#2e7d32,#81c784);
+    border-radius:0 100% 0 100%;
+    opacity:.45;
+    animation:leafFall linear infinite;
+    box-shadow:0 0 20px rgba(0,255,120,.4);
+}
+
+.leaf1{left:5%;animation-duration:12s;animation-delay:0s;}
+.leaf2{left:15%;animation-duration:15s;animation-delay:2s;}
+.leaf3{left:30%;animation-duration:11s;animation-delay:5s;}
+.leaf4{left:45%;animation-duration:17s;animation-delay:1s;}
+.leaf5{left:60%;animation-duration:13s;animation-delay:3s;}
+.leaf6{left:72%;animation-duration:16s;animation-delay:6s;}
+.leaf7{left:85%;animation-duration:14s;animation-delay:4s;}
+.leaf8{left:95%;animation-duration:18s;animation-delay:7s;}
+
+@keyframes leafFall{
+
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+
+50%{
+transform:translateY(50vh) translateX(40px) rotate(180deg);
+}
+
+100%{
+transform:translateY(110vh) translateX(-40px) rotate(360deg);
+}
+
+}
+
+/* Floating Bubbles */
+
+.bubble{
+position:absolute;
+bottom:-120px;
+border-radius:50%;
+background:rgba(255,215,0,.15);
+animation:rise linear infinite;
+}
+
+.b1{left:8%;width:12px;height:12px;animation-duration:10s;}
+.b2{left:20%;width:20px;height:20px;animation-duration:14s;}
+.b3{left:35%;width:15px;height:15px;animation-duration:11s;}
+.b4{left:50%;width:25px;height:25px;animation-duration:16s;}
+.b5{left:68%;width:18px;height:18px;animation-duration:13s;}
+.b6{left:80%;width:10px;height:10px;animation-duration:9s;}
+.b7{left:90%;width:28px;height:28px;animation-duration:18s;}
+.b8{left:96%;width:16px;height:16px;animation-duration:12s;}
+
+@keyframes rise{
+
+0%{
+transform:translateY(0) scale(.3);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) scale(1.3);
+opacity:0;
+}
+
+}
+
+/*==============================
+COMMON SECTION
+==============================*/
+
+section{
+padding:110px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:46px;
+color:#ffd54f;
+margin-bottom:15px;
+}
+
+.section-title p{
+max-width:700px;
+margin:auto;
+color:#ccc;
+line-height:1.8;
+}
+
+.line{
+width:90px;
+height:4px;
+background:linear-gradient(to right,#1b5e20,gold);
+margin:auto;
+border-radius:30px;
+}
+
+/*==============================
+ABOUT
+==============================*/
+
+.about-content{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.about-card{
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.08);
+transition:.5s;
+box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+.about-card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 35px rgba(255,215,0,.35);
+}
+
+.about-card h3{
+font-size:30px;
+color:#90ee90;
+margin-bottom:18px;
+}
+
+.about-card h4{
+margin-top:20px;
+margin-bottom:10px;
+color:#ffd54f;
+}
+
+.about-card p{
+line-height:1.9;
+color:#ddd;
+}
+
+/*==============================
+PAN COLLECTION
+==============================*/
+
+.collection-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.pan-card{
+background:rgba(255,255,255,.05);
+border-radius:25px;
+padding:35px;
+text-align:center;
+transition:.45s;
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+overflow:hidden;
+position:relative;
+}
+
+.pan-card::before{
+content:"";
+position:absolute;
+width:180%;
+height:180%;
+background:linear-gradient(45deg,transparent,rgba(255,215,0,.08),transparent);
+top:-50%;
+left:-50%;
+transform:rotate(45deg);
+transition:.7s;
+}
+
+.pan-card:hover::before{
+left:100%;
+}
+
+.pan-card:hover{
+transform:translateY(-15px) scale(1.03);
+box-shadow:0 0 40px rgba(255,215,0,.3);
+}
+
+.pan-icon{
+font-size:55px;
+margin-bottom:18px;
+animation:float 4s ease-in-out infinite;
+}
+
+.pan-card h3{
+margin-bottom:15px;
+font-size:28px;
+color:#ffd54f;
+}
+
+.pan-card p{
+line-height:1.8;
+color:#ddd;
+}
+/*==============================
+PAN MASALA DETAILS
+==============================*/
+
+.details-wrapper{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.detail-box{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    padding:35px;
+    transition:.45s;
+    backdrop-filter:blur(15px);
+    position:relative;
+    overflow:hidden;
+}
+
+.detail-box::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,
+        transparent,
+        rgba(255,215,0,.08),
+        transparent);
+    transform:translateX(-100%);
+    transition:.8s;
+}
+
+.detail-box:hover::before{
+    transform:translateX(100%);
+}
+
+.detail-box:hover{
+    transform:translateY(-12px);
+    box-shadow:0 0 35px rgba(255,215,0,.30);
+}
+
+.detail-box h3{
+    color:#90ee90;
+    margin-bottom:18px;
+    font-size:28px;
+}
+
+.detail-box p{
+    color:#ddd;
+    line-height:1.8;
+}
+
+/*==============================
+WHY CHOOSE US
+==============================*/
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:30px;
+}
+
+.why-card{
+    text-align:center;
+    background:rgba(255,255,255,.05);
+    padding:35px;
+    border-radius:22px;
+    transition:.4s;
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.why-card:hover{
+    transform:translateY(-10px) rotate(-1deg);
+    box-shadow:0 0 30px rgba(0,255,120,.25);
+}
+
+.why-card h3{
+    color:#ffd54f;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.why-card p{
+    color:#ddd;
+    line-height:1.8;
+}
+
+/*==============================
+CONTACT
+==============================*/
+
+.contact-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.contact-card{
+    background:rgba(255,255,255,.05);
+    border-radius:22px;
+    padding:40px;
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    transition:.4s;
+}
+
+.contact-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 35px rgba(255,215,0,.25);
+}
+
+.contact-card h3{
+    color:#90ee90;
+    margin:20px 0 10px;
+    font-size:28px;
+}
+
+.contact-card p{
+    color:#ddd;
+    line-height:1.9;
+    margin-bottom:15px;
+}
+
+.contact-card .btn{
+    display:inline-block;
+    margin-top:20px;
+}
+
+/*==============================
+FOOTER
+==============================*/
+
+footer{
+    margin-top:60px;
+    padding:60px 8%;
+    background:#030803;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-content h2{
+    font-size:38px;
+    color:#ffd54f;
+    margin-bottom:15px;
+}
+
+.footer-content p{
+    color:#bbb;
+    margin:10px 0;
+    line-height:1.8;
+}
+
+.footer-line{
+    width:120px;
+    height:4px;
+    background:linear-gradient(to right,#1b5e20,gold);
+    margin:25px auto;
+    border-radius:50px;
+}
+
+.copyright{
+    margin-top:30px;
+    color:#888;
+    font-size:15px;
+}
+
+/*==============================
+SCROLLBAR
+==============================*/
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#061008;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#1b5e20,#ffd54f);
+    border-radius:50px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#ffd54f;
+}
+
+/*==============================
+ANIMATIONS
+==============================*/
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.about-card,
+.pan-card,
+.detail-box,
+.why-card,
+.contact-card{
+    animation:fadeUp 1s ease both;
+}
+/*==============================
+MOBILE RESPONSIVE DESIGN
+==============================*/
+
+@media (max-width: 1024px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-left h1{
+    font-size:55px;
+}
+
+.hero-right{
+    margin-top:40px;
+}
+
+.pan-circle{
+    width:320px;
+    height:320px;
+}
+}
+
+/* Mobile */
+
+@media (max-width: 768px){
+
+.nav-links{
+    position:fixed;
+    top:80px;
+    right:-100%;
+    width:250px;
+    height:100vh;
+    background:rgba(0,0,0,.9);
+    flex-direction:column;
+    padding:40px;
+    gap:25px;
+    transition:.5s;
+}
+
+.nav-links.active{
+    right:0;
+}
+
+.menu-btn{
+    display:flex;
+}
+
+.hero-left h1{
+    font-size:42px;
+}
+
+.hero-left p{
+    font-size:16px;
+}
+
+.section-title h2{
+    font-size:32px;
+}
+
+.pan-circle{
+    width:260px;
+    height:260px;
+}
+
+.about-card,
+.pan-card,
+.detail-box,
+.why-card,
+.contact-card{
+    padding:25px;
+}
+
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px){
+
+.hero-left h1{
+    font-size:34px;
+}
+
+.hero-buttons{
+    flex-direction:column;
+}
+
+.btn{
+    width:100%;
+    text-align:center;
+}
+
+.logo h2{
+    font-size:22px;
+}
+
+.section-title h2{
+    font-size:26px;
+}
+
+.pan-circle{
+    width:220px;
+    height:220px;
+}
+}
+
+/*==============================
+EXTRA ANIMATIONS
+==============================*/
+
+/* Glow pulse */
+
+@keyframes glowPulse{
+    0%{
+        box-shadow:0 0 10px rgba(255,215,0,.2);
+    }
+    50%{
+        box-shadow:0 0 35px rgba(255,215,0,.5);
+    }
+    100%{
+        box-shadow:0 0 10px rgba(255,215,0,.2);
+    }
+}
+
+.btn{
+    animation:glowPulse 3s infinite;
+}
+
+/* Smooth reveal */
+
+section{
+    animation:fadeUp 1s ease;
+}
+
+/*==============================
+HOVER GLOBAL EFFECT
+==============================*/
+
+.pan-card:hover,
+.about-card:hover,
+.detail-box:hover,
+.why-card:hover,
+.contact-card:hover{
+    border:1px solid rgba(255,215,0,.4);
+}
+
+/*==============================
+END OF CSS
+==============================*/
